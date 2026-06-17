@@ -1,0 +1,10 @@
+[project]
+name = "code-test-stub"
+version = "0.1.0"
+description = "A lightweight HTTP caller and mock callee for code integration testing."
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.ruff]
+line-length = 100
+

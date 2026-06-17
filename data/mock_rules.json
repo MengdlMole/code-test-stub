@@ -1,0 +1,16 @@
+[
+  {
+    "id": "sample-hello",
+    "enabled": true,
+    "method": "GET",
+    "path": "/hello",
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\n  \"message\": \"hello from mock server\",\n  \"query\": {{query}}\n}",
+    "pipeline": {
+      "steps": []
+    }
+  }
+]

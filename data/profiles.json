@@ -1,0 +1,17 @@
+[
+  {
+    "id": "sample-local-get",
+    "name": "Local mock GET",
+    "method": "GET",
+    "url": "http://127.0.0.1:8765/mock/hello?name=Codex",
+    "headers": {
+      "Accept": "application/json"
+    },
+    "body": "",
+    "signature": {
+      "enabled": false,
+      "secret": "",
+      "header": "X-Signature"
+    }
+  }
+]

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Code Test Stub</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <h1>Code Test Stub</h1>
+          <p>HTTP caller and mock callee for local integration tests.</p>
+        </div>
+        <div class="status" id="status">Ready</div>
+      </header>
+
+      <section class="tabs" role="tablist">
+        <button class="tab active" data-tab="caller">Caller</button>
+        <button class="tab" data-tab="mock">Mock Server</button>
+      </section>
+
+      <section class="workspace active" id="caller">
+        <aside class="sidebar">
+          <div class="sidebar-head">
+            <h2>Archives</h2>
+            <button id="newProfileBtn">New</button>
+          </div>
+          <div class="list" id="profileList"></div>
+        </aside>
+
+        <section class="panel">
+          <div class="row request-line">
+            <select id="requestMethod">
+              <option>GET</option>
+              <option>POST</option>
+            </select>
+            <input id="requestUrl" placeholder="http://127.0.0.1:8765/mock/hello" />
+            <button id="sendBtn">Send</button>
+          </div>
+
+          <label>
+            Name
+            <input id="profileName" placeholder="Archive name" />
+          </label>
+
+          <div class="field-block">
+            <div class="label-row">
+              <span>Headers JSON</span>
+              <button class="secondary mini" id="formatRequestHeadersBtn">Format JSON</button>
+            </div>
+            <textarea id="requestHeaders" spellcheck="false"></textarea>
+          </div>
+
+          <div class="field-block">
+            <div class="label-row">
+              <span>Request Body</span>
+              <button class="secondary mini" id="formatRequestBodyBtn">Format JSON</button>
+            </div>
+            <textarea id="requestBody" spellcheck="false"></textarea>
+          </div>
+
+          <fieldset class="signature">
+            <legend>Signature</legend>
+            <label class="check">
+              <input type="checkbox" id="signatureEnabled" />
+              Enable signature
+            </label>
+            <div class="grid-2">
+              <label>
+                Method
+                <select id="signatureMethod"></select>
+              </label>
+              <label>
+                Target
+                <select id="signatureTarget">
+                  <option value="header">Header</option>
+                  <option value="body">Body JSON Field</option>
+                </select>
+              </label>
+              <label>
+                Secret
+                <input id="signatureSecret" type="password" autocomplete="off" />
+              </label>
+              <label>
+                Header
+                <input id="signatureHeader" value="X-Signature" />
+              </label>
+              <label>
+                Body Field
+                <input id="signatureBodyField" value="signature" />
+              </label>
+            </div>
+            <div class="field-block">
+              <div class="label-row">
+                <span>Content Template</span>
+                <button class="secondary mini" id="generateSignatureBtn">Generate Signature</button>
+              </div>
+              <textarea id="signatureContentTemplate" spellcheck="false"></textarea>
+            </div>
+            <div class="field-block">
+              <div class="label-row">
+                <span>Params JSON</span>
+                <button class="secondary mini" id="formatSignatureParamsBtn">Format JSON</button>
+              </div>
+              <textarea id="signatureParams" spellcheck="false"></textarea>
+            </div>
+            <fieldset class="signature-subset">
+              <legend>Body Field Assembly</legend>
+              <label class="check">
+                <input type="checkbox" id="signatureBodyFieldsEnabled" />
+                Use selected body fields as signature content
+              </label>
+              <div class="grid-2">
+                <label>
+                  Fields
+                  <input id="signatureBodyFields" placeholder="userId,amount,timestamp" />
+                </label>
+                <label>
+                  Separator
+                  <input id="signatureBodyFieldsSeparator" value="&" />
+                </label>
+                <label>
+                  Item Template
+                  <input id="signatureBodyFieldsItemTemplate" value="{{key}}={{value}}" />
+                </label>
+                <label class="check">
+                  <input type="checkbox" id="signatureBodyFieldsSkipMissing" />
+                  Skip missing fields
+                </label>
+              </div>
+            </fieldset>
+            <fieldset class="signature-subset">
+              <legend>Body Timestamp</legend>
+              <label class="check">
+                <input type="checkbox" id="signatureTimestampEnabled" />
+                Put current timestamp into request body before signing
+              </label>
+              <div class="grid-2">
+                <label>
+                  Field
+                  <input id="signatureTimestampField" value="timestamp" />
+                </label>
+                <label>
+                  Format
+                  <input id="signatureTimestampFormat" value="unix" placeholder="unix, unix_ms, YYYYMMDDHHMMSS" />
+                </label>
+              </div>
+            </fieldset>
+            <p class="hint">
+              Signature variables: {{method}}, {{path}}, {{body}}, {{body_json}}, {{headers_json}},
+              {{query}}, {{timestamp}}, {{secret}}, {{param:name}}. Body field assembly overrides Content Template.
+            </p>
+          </fieldset>
+
+          <div class="actions">
+            <button id="saveProfileBtn">Save Archive</button>
+            <button class="danger" id="deleteProfileBtn">Delete</button>
+          </div>
+
+          <section class="result">
+            <h2>Response</h2>
+            <pre id="responseBox">{}</pre>
+          </section>
+        </section>
+      </section>
+
+      <section class="workspace" id="mock">
+        <aside class="sidebar">
+          <div class="sidebar-head">
+            <h2>Rules</h2>
+            <button id="newRuleBtn">New</button>
+          </div>
+          <div class="list" id="ruleList"></div>
+        </aside>
+
+        <section class="panel">
+          <div class="row request-line">
+            <select id="ruleMethod">
+              <option>GET</option>
+              <option>POST</option>
+            </select>
+            <input id="rulePath" placeholder="/hello" />
+            <label class="inline">
+              Status
+              <input id="ruleStatus" type="number" min="100" max="599" value="200" />
+            </label>
+          </div>
+
+          <label>
+            Name
+            <input id="ruleName" placeholder="Rule name" />
+          </label>
+
+          <label class="check">
+            <input type="checkbox" id="ruleEnabled" checked />
+            Enabled
+          </label>
+
+          <div class="field-block">
+            <div class="label-row">
+              <span>Response Headers JSON</span>
+              <button class="secondary mini" id="formatRuleHeadersBtn">Format JSON</button>
+            </div>
+            <textarea id="ruleHeaders" spellcheck="false"></textarea>
+          </div>
+
+          <div class="field-block">
+            <div class="label-row">
+              <span>Response Body</span>
+              <button class="secondary mini" id="formatRuleBodyBtn">Format JSON</button>
+            </div>
+            <textarea id="ruleBody" spellcheck="false"></textarea>
+          </div>
+
+          <p class="hint">
+            Template variables: {{method}}, {{path}}, {{query}}, {{body}}, {{headers}}, {{timestamp}},
+            {{request_id}}, {{link_result}}
+          </p>
+
+          <section class="pipeline">
+            <div class="section-head">
+              <div>
+                <h2>Pipeline</h2>
+                <p class="hint">Add downstream calls only when this mock needs orchestration.</p>
+              </div>
+              <button class="secondary" id="addPipelineStepBtn">Add Call</button>
+            </div>
+            <div id="pipelineSteps" class="pipeline-steps"></div>
+            <p class="hint">
+              Pipeline variables: {{mock.body}}, {{mock.query.id.0}}, {{steps.stepName.response.body.value.token}},
+              {{last.response.body.raw}}, {{results.0.response.status}}
+            </p>
+          </section>
+
+          <div class="actions">
+            <button id="saveRuleBtn">Save Rule</button>
+            <button class="danger" id="deleteRuleBtn">Delete</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
